@@ -203,7 +203,7 @@ export default {
       default: 'epub,mobi,pdf',
       options: ['epub', 'kepub', 'mobi', 'azw3', 'azw', 'fb2', 'pdf', 'djvu'],
       minItems: 1,
-      hint: 'One format narrows the search on the server; several formats are filtered locally. Archive formats are never offered.'
+      hint: 'Each selected format is searched on the server, then results are filtered locally. Archive formats are never offered.'
     }
   ],
   search,

@@ -7,9 +7,15 @@
  * Todo 17 replaces it.
  */
 
+import { readFileSync } from 'node:fs'
+
 import manifest from '../src/index.mjs'
 
 export const testName = 'plugin manifest'
+
+const packageJson = JSON.parse(
+  readFileSync(new URL('../package.json', import.meta.url), 'utf8')
+)
 
 const EXPECTED_FORMATS = ['epub', 'kepub', 'mobi', 'azw3', 'azw', 'fb2', 'pdf', 'djvu']
 const ARCHIVE_OPTIONS = ['zip', 'rar', '7z', 'tar', 'gz', 'bz2', 'xz', 'cbz', 'cbr', 'cb7', 'cbt']
@@ -39,7 +45,9 @@ function shapeViolations(plugin) {
 
 export default async function run(h) {
   h.expectEqual(manifest.apiVersion, 1, 'apiVersion is 1')
-  h.expectEqual(manifest.version, '0.1.0', 'version is 0.1.0 without a leading v')
+  h.expectEqual(manifest.version, packageJson.version, 'manifest version matches package.json')
+  h.ok('version has no leading v', !/^[vV]/.test(manifest.version))
+  h.ok('version is semver', /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(manifest.version))
   h.expectEqual(manifest.type, 'chomikuj', 'type is chomikuj')
   h.expectEqual(manifest.label, 'Chomikuj.pl', 'label is Chomikuj.pl')
   h.ok('requiresCredential is true', manifest.requiresCredential === true)

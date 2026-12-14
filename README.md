@@ -10,7 +10,7 @@ This plugin connects BookOrbit to Chomikuj.pl. It searches Chomikuj's Documents 
 
 - The offline suite is verified: unit tests, the plugin contract check, and the bundled build all pass.
 - The live Chomikuj API gate is owner-run; the latest recorded run passed (`UA_GATE=PASS`, `LIVE_QA=PASS`). It needs a real Chomikuj account and is not part of CI.
-- v0.1.0 has no auto-update channel.
+- 0.1.x has no auto-update channel.
 
 ## Install
 
@@ -109,7 +109,7 @@ Comic archives such as `cbz`, `cbr`, `cb7`, and `cbt` are included in this rule.
 
 ## No auto-update
 
-v0.1.0 has no signed update channel and does not check for or install updates. To upgrade, build or obtain a new `dist/index.mjs` and install it again, replacing the existing file.
+This release has no signed update channel and does not check for or install updates. To upgrade, build or obtain a new `dist/index.mjs` and install it again, replacing the existing file.
 
 ## Uninstall
 
