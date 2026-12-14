@@ -115,3 +115,44 @@ export function dedupeByFileId(records) {
 
   return result
 }
+
+/**
+ * Collapse candidates that describe the same visible file (same title, format,
+ * and byte size) even when they have different `FileId`s. Chomikuj commonly
+ * lists many copies of one upload under separate IDs; keeping them floods the
+ * result list and hides other formats. Order is preserved, and a free copy
+ * replaces a paid duplicate at the same position.
+ *
+ * @param {unknown} candidates
+ * @returns {unknown[]}
+ */
+export function dedupeCandidateContent(candidates) {
+  if (!Array.isArray(candidates)) return []
+
+  const indexByKey = new Map()
+  const result = []
+
+  for (const candidate of candidates) {
+    if (candidate === null || typeof candidate !== 'object') {
+      result.push(candidate)
+      continue
+    }
+    const title = typeof candidate.title === 'string' ? candidate.title.trim().toLowerCase() : ''
+    const format = typeof candidate.format === 'string' ? candidate.format.trim().toLowerCase() : ''
+    const size = candidate.sizeBytes ?? ''
+    if (title === '' || format === '') {
+      result.push(candidate)
+      continue
+    }
+    const key = `${format}|${size}|${title}`
+    const existingIndex = indexByKey.get(key)
+    if (existingIndex === undefined) {
+      indexByKey.set(key, result.length)
+      result.push(candidate)
+    } else if (candidate.freeleech === true && result[existingIndex]?.freeleech !== true) {
+      result[existingIndex] = candidate
+    }
+  }
+
+  return result
+}

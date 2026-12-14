@@ -170,9 +170,14 @@ function stripRepeatedKnownExtensions(name) {
 function splitAuthorTitle(name) {
   const match = AUTHOR_TITLE_SEPARATOR_RE.exec(name)
   if (!match) return null
-  const author = name.slice(0, match.index).trim()
-  const title = name.slice(match.index + match[0].length).trim()
+  let author = name.slice(0, match.index).trim()
+  let title = name.slice(match.index + match[0].length).trim()
   if (author.length === 0 || title.length === 0) return null
+  // Chomikuj filenames are often "Title - Surname, First" rather than
+  // "Author - Title". The comma makes the author side unambiguous.
+  if (!looksLikeSurnameFirst(author) && looksLikeSurnameFirst(title)) {
+    ;[author, title] = [title, author]
+  }
   return { author, title }
 }
 
@@ -181,6 +186,17 @@ function looksLikeAuthor(value) {
   if (candidate.length === 0) return false
   // Require a letter so years and bare edition numbers are not treated as authors.
   return /\p{L}/u.test(candidate) && !/^\d+$/.test(candidate)
+}
+
+/** True for a surname-first author such as "Cook, Glen". */
+function looksLikeSurnameFirst(value) {
+  const candidate = value.trim()
+  if (!looksLikeAuthor(candidate)) return false
+  const comma = candidate.indexOf(',')
+  if (comma <= 0) return false
+  const surname = candidate.slice(0, comma).trim()
+  const given = candidate.slice(comma + 1).trim()
+  return surname !== '' && given !== '' && looksLikeAuthor(surname) && looksLikeAuthor(given)
 }
 
 function splitTitleAuthor(name) {

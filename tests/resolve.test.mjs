@@ -290,6 +290,33 @@ export default async function run(h) {
     h.expectEqual(client.calls.length, 1, 'no format: one downloadUrl call')
   }
 
+  // --- no response Name falls back to the visible release filename --------
+  {
+    const host = h.createMockHost()
+    const client = createFakeClient([
+      { Code: 0, FileUrl: 'https://example.invalid/download/ok' }
+    ])
+    const descriptor = await resolveDownload({
+      client,
+      session,
+      release: {
+        ...release,
+        format: 'mobi',
+        title: 'Zapada cien wszystkich nocy - Cook, Glen.mobi',
+        bookTitle: 'Zapada cien wszystkich nocy'
+      },
+      config,
+      account,
+      host
+    })
+
+    h.expectEqual(
+      descriptor.fileName,
+      'Zapada cien wszystkich nocy - Cook, Glen.mobi',
+      'fallback: the visible release filename wins over the parsed bookTitle'
+    )
+  }
+
   // --- fallback file name when nothing usable is supplied -----------------
   {
     const host = h.createMockHost()

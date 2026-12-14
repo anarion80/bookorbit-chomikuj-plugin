@@ -172,9 +172,9 @@ export default async function run(h) {
     h.expectEqual(client.calls[0].query, 'Test', 'ASCII: query is unchanged')
   }
 
-  // --- ISBN-only query and no Extension for multiple formats --------------
+  // --- ISBN-only query searches each selected format separately -----------
   {
-    const client = createFakeClient([stoppedAt(page1)])
+    const client = createFakeClient([stoppedAt(page1), stoppedAt(page1)])
     const rows = await searchFiles({
       client,
       session,
@@ -184,13 +184,43 @@ export default async function run(h) {
       host
     })
 
-    h.expectEqual(client.calls.length, 1, 'ISBN-only: one page request')
+    h.expectEqual(client.calls.length, 2, 'ISBN-only: one request per selected format')
     h.expectEqual(client.calls[0].query, '9781234567890', 'ISBN-only: uses the ISBN as Query')
-    h.ok(
-      'multiple formats: Extension is omitted entirely',
-      !Object.hasOwn(client.calls[0], 'extension')
+    h.expectEqual(client.calls[0].extension, 'epub', 'multiple formats: epub is queried first')
+    h.expectEqual(client.calls[1].extension, 'pdf', 'multiple formats: pdf is queried second')
+    h.expectEqual(
+      rows,
+      [...page1.Results, ...page1.Results],
+      'ISBN-only: returns raw Results rows from each format'
     )
-    h.expectEqual(rows, page1.Results, 'ISBN-only: returns raw Results rows')
+  }
+
+  // --- one format with too few rows does not block the next ---------------
+  {
+    const openPage = (id) => ({ Results: [file(id)], IsNextPageAvailable: true })
+    const client = createFakeClient([
+      stoppedAt({ Results: [file(101)] }),
+      openPage(201),
+      openPage(202),
+      openPage(203)
+    ])
+    const rows = await searchFiles({
+      client,
+      session,
+      query: { title: 'Testowa' },
+      formats: ['epub', 'pdf'],
+      limit: 1,
+      host
+    })
+
+    h.expectEqual(client.calls[0].extension, 'epub', 'multi-format: epub scope starts first')
+    h.expectEqual(client.calls[1].extension, 'pdf', 'multi-format: pdf scope follows epub')
+    h.expectEqual(
+      client.calls.map((call) => call.page),
+      [1, 1, 2],
+      'multi-format: the pdf scope paginates to its own share'
+    )
+    h.expectEqual(rows.length, 3, 'multi-format: merges rows from both scopes')
   }
 
   // --- empty query fails through host.fail without a request --------------

@@ -1,0 +1,22 @@
+{
+  "source": "live",
+  "capturedAt": "2026-11-10T10:23:51.938Z",
+  "body": {
+    "ApiKey": "<redacted>",
+    "AccountName": "<redacted>",
+    "AccountId": "<redacted>",
+    "AccountBalance": {
+      "QuotaPeriodical": 51200,
+      "QuotaLeft": 45806,
+      "QuotaAdditional": 1747196,
+      "HasUnlimitedTransfer": false,
+      "BalanceInfo": "Dostępny transfer: 1,71 GB",
+      "PointsAvailable": true,
+      "Points": 3705,
+      "PointsInfo": "Punkty: 3705",
+      "DownloadsQouta": 0,
+      "DownloadsAvailable": true
+    },
+    "Code": 0
+  }
+}

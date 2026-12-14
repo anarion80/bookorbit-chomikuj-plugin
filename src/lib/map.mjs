@@ -34,6 +34,21 @@ function normalizeFileId(value) {
 }
 
 /**
+ * Chomikuj exposes the file type separately from `FileName`; the visible
+ * filename is the base name plus that extension, without doubling it when the
+ * base name already carries the extension.
+ *
+ * @param {string} fileName
+ * @param {string} format
+ * @returns {string}
+ */
+function displayFileName(fileName, format) {
+  const suffix = `.${format}`
+  if (fileName.toLowerCase().endsWith(suffix.toLowerCase())) return fileName
+  return `${fileName}${suffix}`
+}
+
+/**
  * Chomikuj reports `Size` in kilobytes; BookOrbit expects bytes.
  *
  * @param {unknown} value
@@ -112,7 +127,7 @@ export function toCandidate(file, { formats } = {}) {
   if (selected !== null && !selected.has(format)) return null
 
   const parsedTitle = typeof parsed.title === 'string' ? parsed.title.trim() : ''
-  const title = parsedTitle === '' ? fileName : parsedTitle
+  const title = displayFileName(fileName, format)
   const author =
     typeof parsed.author === 'string' && parsed.author.trim() !== ''
       ? parsed.author.trim()
@@ -121,7 +136,7 @@ export function toCandidate(file, { formats } = {}) {
   return {
     guid,
     title,
-    bookTitle: title,
+    bookTitle: parsedTitle === '' ? fileName : parsedTitle,
     author,
     format,
     language: null,

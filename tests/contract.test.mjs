@@ -133,7 +133,16 @@ export default async function run(h) {
     const fake = createFakeFetch({
       login: () => jsonResponse(login),
       account: () => jsonResponse(accountFree),
-      search: (call) => jsonResponse(call.page === 1 ? page1 : page2),
+      search: (call) => {
+        if (call.extension === 'epub') {
+          return jsonResponse(
+            call.page === 1
+              ? { Code: 0, Results: [page1.Results[0]], IsNextPageAvailable: true }
+              : page2
+          )
+        }
+        return jsonResponse({ Code: 0, Results: [page1.Results[1]], IsNextPageAvailable: false })
+      },
       download: () => jsonResponse(downloadOk)
     })
     const host = h.createMockHost({ fetchImpl: fake.fetchImpl })
@@ -149,7 +158,7 @@ export default async function run(h) {
       h.expectEqual(
         guids(candidates),
         ['200000004', '200000002'],
-        'search happy: newest-first, format-filtered, truncated to the limit'
+        'search happy: newest-first per format, truncated to the limit'
       )
       h.expectEqual(
         candidates.map((candidate) => candidate.format),
@@ -164,7 +173,7 @@ export default async function run(h) {
         candidates[0],
         {
           guid: '200000004',
-          title: 'Ostatnia Strona',
+          title: 'Synthetic Author - Ostatnia Strona.epub',
           bookTitle: 'Ostatnia Strona',
           author: 'Synthetic Author',
           format: 'epub',
@@ -179,24 +188,23 @@ export default async function run(h) {
         'search happy: the fixture row maps to the exact candidate'
       )
       h.expectEqual(fake.count('login'), 1, 'search happy: exactly one login')
-      h.expectEqual(fake.count('search'), 2, 'search happy: reads both result pages')
+      h.expectEqual(fake.count('search'), 3, 'search happy: reads one page per format plus pagination')
       h.expectEqual(fake.count('account'), 0, 'search happy: no account call')
       h.expectEqual(fake.count('download'), 0, 'search happy: no download call')
       h.expectEqual(
         fake.calls.filter((call) => call.kind === 'search').map((call) => call.page),
-        [1, 2],
-        'search happy: page numbers are 1 then 2'
+        [1, 2, 1],
+        'search happy: the epub scope paginates before the pdf scope starts'
       )
       h.expectEqual(
         fake.calls.find((call) => call.kind === 'search')?.query,
         'Test Author',
         'search happy: joins title and author into Query'
       )
-      h.ok(
-        'search happy: two formats omit the Extension hint',
-        fake.calls
-          .filter((call) => call.kind === 'search')
-          .every((call) => call.extension === null)
+      h.expectEqual(
+        fake.calls.filter((call) => call.kind === 'search').map((call) => call.extension),
+        ['epub', 'epub', 'pdf'],
+        'search happy: each selected format sends its own Extension hint'
       )
       h.expectEqual(host.savedCredentials.length, 0, 'search happy: no credential write')
     } catch (error) {

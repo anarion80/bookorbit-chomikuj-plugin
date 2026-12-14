@@ -148,3 +148,50 @@ export function orderByNewest(candidates) {
 
   return entries.map((entry) => entry.candidate)
 }
+
+/**
+ * Take up to `limit` candidates while keeping every represented format in the
+ * result. Candidates are grouped by format and taken round-robin from each
+ * newest-first list, then the selected set is returned newest-first. With a
+ * single format this is the same as `orderByNewest(candidates).slice(0, limit)`.
+ *
+ * @template {Record<string, unknown>} T
+ * @param {T[]} candidates
+ * @param {number} limit
+ * @returns {T[]}
+ */
+export function limitByFormat(candidates, limit) {
+  if (!Array.isArray(candidates)) return []
+  const numericLimit = Number(limit)
+  if (!Number.isFinite(numericLimit) || numericLimit <= 0) return []
+  const cap = Math.floor(numericLimit)
+
+  const ordered = orderByNewest(candidates)
+  const groups = new Map()
+  for (const candidate of ordered) {
+    const format =
+      candidate !== null && typeof candidate === 'object' && typeof candidate.format === 'string'
+        ? candidate.format.trim().toLowerCase()
+        : ''
+    if (!groups.has(format)) groups.set(format, [])
+    groups.get(format).push(candidate)
+  }
+
+  const formatKeys = [...groups.keys()]
+  const picked = []
+
+  for (let round = 0; picked.length < cap; round += 1) {
+    let added = false
+    for (const format of formatKeys) {
+      const group = groups.get(format)
+      if (round < group.length) {
+        picked.push(group[round])
+        added = true
+        if (picked.length >= cap) break
+      }
+    }
+    if (!added) break
+  }
+
+  return orderByNewest(picked)
+}

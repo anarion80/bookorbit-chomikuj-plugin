@@ -11,7 +11,14 @@
  * never spends the host's whole deadline. Only a failed or unusable first page
  * is thrown. A query is searched in both its NFC and NFD forms because
  * Chomikuj's index does not normalize filenames.
+ *
+ * Each selected format is searched with its own `Extension` hint. Chomikuj's
+ * unfiltered result list can be dominated by one format's recent uploads, so a
+ * single unfiltered query hides the other selected formats before the local
+ * filter ever sees them.
  */
+
+import { normalizeFormat } from './filename.mjs'
 
 export const SEARCH_BUDGET_MS = 12000
 export const MAX_PAGES = 3
@@ -20,6 +27,17 @@ const DEFAULT_LIMIT = 20
 
 function trimmed(value) {
   return typeof value === 'string' ? value.trim() : ''
+}
+
+function formatScopes(formats) {
+  if (!Array.isArray(formats)) return [{ extension: undefined }]
+  const unique = []
+  for (const format of formats) {
+    const normalized = normalizeFormat(format)
+    if (normalized !== '' && !unique.includes(normalized)) unique.push(normalized)
+  }
+  if (unique.length === 0) return [{ extension: undefined }]
+  return unique.map((extension) => ({ extension }))
 }
 
 function normalizeLimit(value) {
@@ -79,9 +97,7 @@ export async function searchFiles({
     throw host.fail('error', 'Chomikuj search needs a title, author, or ISBN')
   }
 
-  const selectedFormats = Array.isArray(formats) ? formats : []
-  const singleFormat = selectedFormats.length === 1
-  const extension = singleFormat ? selectedFormats[0] : undefined
+  const scopes = formatScopes(formats)
   const apiKey = session?.apiKey
   const target = normalizeLimit(limit) * 3
   const budget = Number.isFinite(budgetMs) && budgetMs >= 0 ? budgetMs : SEARCH_BUDGET_MS
@@ -93,51 +109,60 @@ export async function searchFiles({
   const variants = [...new Set([queryText.normalize('NFC'), queryText.normalize('NFD')])]
 
   const rows = []
-  const fileIds = new Set()
 
-  for (const variant of variants) {
-    let page = 1
+  for (const scope of scopes) {
+    const scopeTarget = Math.max(1, Math.ceil(target / scopes.length))
+    const variantTarget = Math.max(1, Math.ceil(scopeTarget / variants.length))
 
-    while (page <= MAX_PAGES) {
-      if (signal?.aborted) break
+    for (const variant of variants) {
+      const variantIds = new Set()
+      let page = 1
 
-      const remaining = deadline - now()
-      if (remaining <= 0) break
+      while (page <= MAX_PAGES) {
+        if (signal?.aborted) break
 
-      const options = {
-        query: variant,
-        page,
-        signal: combineWithTimeout(signal, remaining)
-      }
-      if (singleFormat) options.extension = extension
+        const remaining = deadline - now()
+        if (remaining <= 0) break
 
-      let payload
-      try {
-        payload = await client.searchPage(apiKey, options)
-      } catch (error) {
-        if (page === 1) throw error
-        break
-      }
-
-      const results = payload?.Results
-      if (!Array.isArray(results)) {
-        if (page === 1) {
-          throw host.fail('error', 'Chomikuj search returned an invalid Results payload')
+        const options = {
+          query: variant,
+          page,
+          signal: combineWithTimeout(signal, remaining)
         }
-        break
+        if (scope.extension !== undefined) options.extension = scope.extension
+
+        let payload
+        try {
+          payload = await client.searchPage(apiKey, options)
+        } catch (error) {
+          if (page === 1) throw error
+          break
+        }
+
+        const results = payload?.Results
+        if (!Array.isArray(results)) {
+          if (page === 1) {
+            throw host.fail('error', 'Chomikuj search returned an invalid Results payload')
+          }
+          break
+        }
+
+        rows.push(...results)
+        for (const file of results) {
+          const fileId = file?.FileId
+          if (fileId !== undefined && fileId !== null) variantIds.add(String(fileId))
+        }
+
+        if (variantIds.size >= variantTarget) break
+        if (payload.IsNextPageAvailable !== true) break
+
+        page += 1
       }
 
-      rows.push(...results)
-      for (const file of results) {
-        const fileId = file?.FileId
-        if (fileId !== undefined && fileId !== null) fileIds.add(String(fileId))
-      }
-
-      if (fileIds.size >= target) break
-      if (payload.IsNextPageAvailable !== true) break
-
-      page += 1
+      if (signal?.aborted || deadline - now() <= 0) break
     }
+
+    if (signal?.aborted || deadline - now() <= 0) break
   }
 
   return rows

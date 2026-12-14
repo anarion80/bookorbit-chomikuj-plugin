@@ -6,7 +6,7 @@
  * real date field when present, and never fabricate or rewrite dates.
  */
 
-import { orderByNewest } from '../src/lib/order.mjs'
+import { orderByNewest, limitByFormat } from '../src/lib/order.mjs'
 
 // Optional; `verify.mjs --only` matches this as well as the filename.
 export const testName = 'order'
@@ -182,4 +182,60 @@ export default async function run(h) {
   // --- trivial inputs --------------------------------------------------------
   h.expectEqual(orderByNewest([]), [], 'empty input returns an empty array')
   h.expectEqual(orderByNewest(), [], 'a missing input returns an empty array')
+
+  // --- limitByFormat keeps every selected format represented ----------------
+  {
+    const candidates = [
+      { guid: '90', format: 'mobi', title: 'm1' },
+      { guid: '89', format: 'mobi', title: 'm2' },
+      { guid: '88', format: 'mobi', title: 'm3' },
+      { guid: '80', format: 'epub', title: 'e1' },
+      { guid: '70', format: 'pdf', title: 'p1' }
+    ]
+    const selected = limitByFormat(candidates, 3)
+    h.expectEqual(
+      selected.map((candidate) => candidate.guid),
+      ['90', '80', '70'],
+      'limitByFormat takes one from each format before repeating'
+    )
+    h.expectEqual(
+      selected.map((candidate) => candidate.format),
+      ['mobi', 'epub', 'pdf'],
+      'limitByFormat returns the selected set newest-first'
+    )
+    h.expectEqual(
+      limitByFormat(candidates, 4).map((candidate) => candidate.guid),
+      ['90', '89', '80', '70'],
+      'limitByFormat fills a second round when the limit allows'
+    )
+    h.expectEqual(
+      limitByFormat(candidates, 20).map((candidate) => candidate.guid),
+      ['90', '89', '88', '80', '70'],
+      'limitByFormat returns all candidates when the limit exceeds the input'
+    )
+    h.expectEqual(
+      limitByFormat(candidates, 2).map((candidate) => candidate.guid),
+      ['90', '80'],
+      'limitByFormat stops at the requested limit'
+    )
+    h.expectEqual(
+      limitByFormat([], 5),
+      [],
+      'limitByFormat handles empty input'
+    )
+    h.expectEqual(limitByFormat(candidates, 0), [], 'limitByFormat returns [] for zero limit')
+  }
+
+  {
+    const mobiOnly = [
+      { guid: '10', format: 'mobi' },
+      { guid: '9', format: 'mobi' },
+      { guid: '8', format: 'mobi' }
+    ]
+    h.expectEqual(
+      limitByFormat(mobiOnly, 2).map((candidate) => candidate.guid),
+      ['10', '9'],
+      'limitByFormat with one format matches orderByNewest().slice(0, limit)'
+    )
+  }
 }

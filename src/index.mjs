@@ -9,9 +9,9 @@
  */
 
 import { createClient } from './lib/client.mjs'
-import { dedupeByFileId, selectFormats } from './lib/filter.mjs'
+import { dedupeByFileId, dedupeCandidateContent, selectFormats } from './lib/filter.mjs'
 import { toCandidate } from './lib/map.mjs'
-import { orderByNewest } from './lib/order.mjs'
+import { limitByFormat } from './lib/order.mjs'
 import { resolveDownload } from './lib/resolve.mjs'
 import { searchFiles } from './lib/search.mjs'
 import { clearSession, forgetSession, getSession } from './lib/session.mjs'
@@ -89,11 +89,13 @@ async function search(query, config, host, signal) {
       host
     })
 
-    const candidates = dedupeByFileId(selectFormats(rows, formats))
-      .map((file) => toCandidate(file, { formats }))
-      .filter(Boolean)
+    const candidates = dedupeCandidateContent(
+      dedupeByFileId(selectFormats(rows, formats))
+        .map((file) => toCandidate(file, { formats }))
+        .filter(Boolean)
+    )
 
-    return orderByNewest(candidates).slice(0, limit)
+    return limitByFormat(candidates, limit)
   } catch (error) {
     clearUnauthorized(config, error)
     throw host.fail(error?.failure ?? 'error', error?.message ?? 'Chomikuj search failed')
@@ -168,7 +170,7 @@ function forget(indexerId) {
 
 export default {
   apiVersion: 1,
-  version: '0.1.0',
+  version: '0.1.1',
   type: 'chomikuj',
   label: 'Chomikuj.pl',
   requiresCredential: true,

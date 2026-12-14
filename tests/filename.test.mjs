@@ -158,6 +158,28 @@ const PARSER_CASES = [
       format: 'kepub'
     },
     label: 'splits on the first author/title separator only'
+  },
+  {
+    fileName: 'Zapada cien wszystkich nocy - Cook, Glen',
+    fileType: 'mobi',
+    expected: {
+      title: 'Zapada cien wszystkich nocy',
+      bookTitle: 'Zapada cien wszystkich nocy',
+      author: 'Cook, Glen',
+      format: 'mobi'
+    },
+    label: 'recognizes "Title - Surname, First" as a reversed author/title pair'
+  },
+  {
+    fileName: 'Cook, Glen - Imperium grozy 001 - Zapada cien wszystkich nocy',
+    fileType: 'epub',
+    expected: {
+      title: 'Imperium grozy 001 - Zapada cien wszystkich nocy',
+      bookTitle: 'Imperium grozy 001 - Zapada cien wszystkich nocy',
+      author: 'Cook, Glen',
+      format: 'epub'
+    },
+    label: 'keeps a surname-first author on the left side'
   }
 ]
 

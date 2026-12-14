@@ -8,7 +8,7 @@
  */
 
 import { IMPORTABLE_EBOOK_FORMATS } from '../src/lib/filename.mjs'
-import { dedupeByFileId, selectFormats } from '../src/lib/filter.mjs'
+import { dedupeByFileId, dedupeCandidateContent, selectFormats } from '../src/lib/filter.mjs'
 
 // Optional; `verify.mjs --only` matches this as well as the filename.
 export const testName = 'format filter'
@@ -192,9 +192,37 @@ export default async function run(h) {
   h.ok('a second missing FileId row survives dedupe', unkeyed[2] === noIdB)
   h.ok('an empty FileId row survives dedupe', unkeyed[3] === emptyId)
 
+  // --- candidates with the same visible file collapse ------------------------
+  const paidCopy = {
+    guid: '31',
+    title: 'Zapada cien wszystkich nocy - Cook, Glen.mobi',
+    format: 'mobi',
+    sizeBytes: 478208,
+    freeleech: false
+  }
+  const freeCopy = { ...paidCopy, guid: '32', freeleech: true }
+  const otherSize = { ...paidCopy, guid: '33', sizeBytes: 1234 }
+  const otherFormat = { ...paidCopy, guid: '34', format: 'epub' }
+  const otherTitle = { ...paidCopy, guid: '35', title: 'Inna ksiazka.mobi' }
+
+  const contentDeduped = dedupeCandidateContent([
+    paidCopy,
+    freeCopy,
+    otherSize,
+    otherFormat,
+    otherTitle,
+    { ...paidCopy, guid: '36', freeleech: false }
+  ])
+  h.expectEqual(
+    contentDeduped.map((candidate) => candidate.guid),
+    ['32', '33', '34', '35'],
+    'same title/format/size collapse; free copy replaces paid at the same position'
+  )
+
   // --- non-array input -------------------------------------------------------
   for (const value of [null, undefined, 'records', 42, {}]) {
     h.expectEqual(selectFormats(value), [], `selectFormats(${String(value)}) -> []`)
     h.expectEqual(dedupeByFileId(value), [], `dedupeByFileId(${String(value)}) -> []`)
+    h.expectEqual(dedupeCandidateContent(value), [], `dedupeCandidateContent(${String(value)}) -> []`)
   }
 }

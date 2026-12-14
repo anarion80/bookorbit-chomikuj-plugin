@@ -8,9 +8,9 @@
  * touching the network.
  */
 
-import { dedupeByFileId, selectFormats } from '../src/lib/filter.mjs'
+import { dedupeByFileId, dedupeCandidateContent, selectFormats } from '../src/lib/filter.mjs'
 import { toCandidate } from '../src/lib/map.mjs'
-import { orderByNewest } from '../src/lib/order.mjs'
+import { limitByFormat, orderByNewest } from '../src/lib/order.mjs'
 import { searchFiles } from '../src/lib/search.mjs'
 
 // Optional; `verify.mjs --only` matches this as well as the filename.
@@ -93,9 +93,10 @@ async function runPipeline({ client, formats, limit = 20, signal, host }) {
   const selected = selectFormats(raw, formats)
   const unique = dedupeByFileId(selected)
   const candidates = unique.map((file) => toCandidate(file, { formats })).filter(Boolean)
-  const ordered = orderByNewest(candidates)
-  const final = ordered.slice(0, limit)
-  return { raw, selected, unique, candidates, ordered, final }
+  const deduped = dedupeCandidateContent(candidates)
+  const ordered = orderByNewest(deduped)
+  const final = limitByFormat(deduped, limit)
+  return { raw, selected, unique, candidates, deduped, ordered, final }
 }
 
 export default async function run(h) {
@@ -124,17 +125,18 @@ export default async function run(h) {
       host
     })
 
-    h.expectEqual(client.calls.length, 2, 'happy: requests both fixture pages')
+    h.expectEqual(client.calls.length, 2, 'happy: requests one page per selected format')
     h.expectEqual(
       client.calls.map((call) => call.page),
-      [1, 2],
-      'happy: page numbers are 1 then 2'
+      [1, 1],
+      'happy: both format scopes start at page 1'
     )
     h.expectEqual(client.calls[0].apiKey, API_KEY, 'happy: sends the session ApiKey')
     h.expectEqual(client.calls[0].query, 'Test Author', 'happy: joins the trimmed query text')
-    h.ok(
-      'happy: two selected formats omit the Extension hint',
-      !Object.hasOwn(client.calls[0], 'extension')
+    h.expectEqual(
+      client.calls.map((call) => call.extension),
+      ['epub', 'pdf'],
+      'happy: each selected format sends its own Extension hint'
     )
     h.expectEqual(result.raw.length, 5, 'happy: merges the raw rows of both pages')
     h.expectEqual(
@@ -181,7 +183,7 @@ export default async function run(h) {
       row1,
       {
         guid: '200000001',
-        title: 'Testowa Książka',
+        title: 'Synthetic Author - Testowa Książka.epub',
         bookTitle: 'Testowa Książka',
         author: 'Synthetic Author',
         format: 'epub',

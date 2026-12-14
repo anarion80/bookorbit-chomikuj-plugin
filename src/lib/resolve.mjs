@@ -62,7 +62,9 @@ function formatFrom(release, responseName) {
 function nameFrom(release, responseName) {
   const fromResponse = trimmed(responseName)
   if (fromResponse !== '') return fromResponse
-  return trimmed(release?.bookTitle) || trimmed(release?.title) || DEFAULT_FILE_NAME
+  // `title` is the Chomikuj filename on the actual candidate; `bookTitle` is
+  // the parsed work title and is only a fallback for older hosts/payloads.
+  return trimmed(release?.title) || trimmed(release?.bookTitle) || DEFAULT_FILE_NAME
 }
 
 /**

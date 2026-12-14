@@ -1,0 +1,1051 @@
+{
+  "source": "live",
+  "capturedAt": "2026-11-10T10:23:52.860Z",
+  "body": {
+    "Results": [
+      {
+        "FolderName": "entry test",
+        "FolderId": 230,
+        "FileId": 4713646343,
+        "FileName": "nef_elem_entry_test",
+        "FileType": "pdf",
+        "Size": 421,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 0,
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "test_3",
+        "FolderId": 4027,
+        "FileId": 4846649860,
+        "FileName": "test_3",
+        "FileType": "pdf",
+        "Size": 125,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "test_2",
+        "FolderId": 4026,
+        "FileId": 4846649910,
+        "FileName": "test_2",
+        "FileType": "pdf",
+        "Size": 122,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "test_6",
+        "FolderId": 4030,
+        "FileId": 4846649773,
+        "FileName": "test_6",
+        "FileType": "pdf",
+        "Size": 171,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "test_1",
+        "FolderId": 4025,
+        "FileId": 4846649935,
+        "FileName": "test_1",
+        "FileType": "pdf",
+        "Size": 126,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "test_5",
+        "FolderId": 4029,
+        "FileId": 4846649817,
+        "FileName": "test_5",
+        "FileType": "pdf",
+        "Size": 134,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "kem_test",
+        "FolderId": 521,
+        "FileId": 1722492819,
+        "FileName": "Kompatybilnosc - test",
+        "FileType": "pdf",
+        "Size": 1323,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": false,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "test_8",
+        "FolderId": 4032,
+        "FileId": 4846649667,
+        "FileName": "test_8",
+        "FileType": "pdf",
+        "Size": 121,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "test_7",
+        "FolderId": 4031,
+        "FileId": 4846649726,
+        "FileName": "test_7",
+        "FileType": "pdf",
+        "Size": 140,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "test_4",
+        "FolderId": 4028,
+        "FileId": 4846649852,
+        "FileName": "test_4",
+        "FileType": "pdf",
+        "Size": 124,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "entry test",
+        "FolderId": 230,
+        "FileId": 4713646383,
+        "FileName": "nef_elem_entry_test_answersheet",
+        "FileType": "pdf",
+        "Size": 405,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 0,
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "entry_test",
+        "FolderId": 84,
+        "FileId": 4413262256,
+        "FileName": "EF3e_elem_entry_test",
+        "FileType": "pdf",
+        "Size": 125,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": false,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "entry test",
+        "FolderId": 230,
+        "FileId": 4713646278,
+        "FileName": "nef_elem_entry_test_marking_overlay",
+        "FileType": "pdf",
+        "Size": 404,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 0,
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "test 2",
+        "FolderId": 58,
+        "FileId": 1694129856,
+        "FileName": "Test FB 1 RK odpowiedzi",
+        "FileType": "pdf",
+        "Size": 73,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "test 2",
+        "FolderId": 132,
+        "FileId": 2805942222,
+        "FileName": "Test FB 1 RK odpowiedzi",
+        "FileType": "pdf",
+        "Size": 73,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "test teoretyczny",
+        "FolderId": 10,
+        "FileId": 3541483601,
+        "FileName": "test_teoretyczny_pl",
+        "FileType": "pdf",
+        "Size": 5,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "test teoretyczny",
+        "FolderId": 10,
+        "FileId": 3541483834,
+        "FileName": "test_teoretyczny_eng",
+        "FileType": "pdf",
+        "Size": 5,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "test",
+        "FolderId": 495,
+        "FileId": 4968907594,
+        "FileName": "test",
+        "FileType": "pdf",
+        "Size": 114,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "entry_test",
+        "FolderId": 84,
+        "FileId": 4413262201,
+        "FileName": "EF3e_elem_entry_test_marking_overlay",
+        "FileType": "pdf",
+        "Size": 64,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": false,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "entry_test",
+        "FolderId": 84,
+        "FileId": 4413262236,
+        "FileName": "EF3e_elem_entry_test_answer_sheet",
+        "FileType": "pdf",
+        "Size": 66,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": false,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "test 2",
+        "FolderId": 69,
+        "FileId": 1683767331,
+        "FileName": "Test FB 1 RK odpowiedzi",
+        "FileType": "pdf",
+        "Size": 73,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 840223,
+          "Name": "resq",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "Test i norsk",
+        "FolderId": 64,
+        "FileId": 5572747527,
+        "FileName": "eksempeltest 1998 Test i norsk hoeyere nivaa",
+        "FileType": "pdf",
+        "Size": 314,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 11337740,
+          "Name": "just.icekingdom",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "Test i norsk",
+        "FolderId": 64,
+        "FileId": 5572747523,
+        "FileName": "eksempeltest 1998 Test i norsk hoeyere nivaa - prove 3 fasit",
+        "FileType": "pdf",
+        "Size": 36,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 11337740,
+          "Name": "just.icekingdom",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "AVR test board",
+        "FolderId": 124,
+        "FileId": 735326486,
+        "FileName": "AVR test board",
+        "FileType": "pdf",
+        "Size": 77,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": false,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "Test i norsk",
+        "FolderId": 64,
+        "FileId": 5572747522,
+        "FileName": "eksempeltest 1998 Test i norsk hoeyere nivaa - prøve 1 fasit",
+        "FileType": "pdf",
+        "Size": 100,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 11337740,
+          "Name": "just.icekingdom",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "Test i norsk",
+        "FolderId": 64,
+        "FileId": 5572747526,
+        "FileName": "eksempeltest 1998 Test i norsk hoeyere nivaa - prøve 3",
+        "FileType": "pdf",
+        "Size": 97,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 11337740,
+          "Name": "just.icekingdom",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "Test i norsk",
+        "FolderId": 64,
+        "FileId": 5572747531,
+        "FileName": "eksempeltest 1998 Test i norsk hoeyere nivaa -prøve 1",
+        "FileType": "pdf",
+        "Size": 356,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 11337740,
+          "Name": "just.icekingdom",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "Test i norsk",
+        "FolderId": 64,
+        "FileId": 5572747525,
+        "FileName": "eksempeltest 1998 Test i norsk hoeyere nivaa - prøve 4",
+        "FileType": "pdf",
+        "Size": 25,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 11337740,
+          "Name": "just.icekingdom",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "Test i norsk",
+        "FolderId": 64,
+        "FileId": 5572747529,
+        "FileName": "eksempeltest 1998 Test i norsk hoeyere nivaa - prøve 2 fasit",
+        "FileType": "pdf",
+        "Size": 23,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 11337740,
+          "Name": "just.icekingdom",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "Test i norsk",
+        "FolderId": 64,
+        "FileId": 5572747530,
+        "FileName": "eksempeltest 1998 Test i norsk hoeyere nivaa -prøve 2",
+        "FileType": "pdf",
+        "Size": 186,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 11337740,
+          "Name": "just.icekingdom",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "Test i norsk",
+        "FolderId": 64,
+        "FileId": 5572747524,
+        "FileName": "eksempeltest 1998 Test i norsk hoeyere nivaa - prøve 5",
+        "FileType": "pdf",
+        "Size": 60,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 11337740,
+          "Name": "just.icekingdom",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "B1_Test_Nivel",
+        "FolderId": 48,
+        "FileId": 3102814242,
+        "FileName": "01_B1_Test de nivel",
+        "FileType": "pdf",
+        "Size": 285,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "B2_Test_Nivel",
+        "FolderId": 17,
+        "FileId": 4753908034,
+        "FileName": "01_B2_Test de nivel",
+        "FileType": "pdf",
+        "Size": 356,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 5277700,
+          "Name": "lololazaro",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "Unit_Test_2",
+        "FolderId": 21,
+        "FileId": 5003198110,
+        "FileName": "Unit_Test_2_B",
+        "FileType": "pdf",
+        "Size": 107,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 0,
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "A1_Test_Nivel",
+        "FolderId": 46,
+        "FileId": 3102817160,
+        "FileName": "01_A1_Test de nivel",
+        "FileType": "pdf",
+        "Size": 278,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "B2_Test_Nivel",
+        "FolderId": 49,
+        "FileId": 3102814064,
+        "FileName": "01_B2_Test de nivel",
+        "FileType": "pdf",
+        "Size": 356,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "A2_Test_Nivel",
+        "FolderId": 47,
+        "FileId": 3102816968,
+        "FileName": "01_A2_Test de nivel",
+        "FileType": "pdf",
+        "Size": 265,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "C2_Test_Nivel",
+        "FolderId": 51,
+        "FileId": 3102790002,
+        "FileName": "01_C2_Test de nivel",
+        "FileType": "pdf",
+        "Size": 296,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "C1_Test_Nivel",
+        "FolderId": 50,
+        "FileId": 3102800697,
+        "FileName": "01_C1_Test de nivel",
+        "FileType": "pdf",
+        "Size": 291,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "C1_Test_Nivel",
+        "FolderId": 18,
+        "FileId": 4753908113,
+        "FileName": "01_C1_Test de nivel",
+        "FileType": "pdf",
+        "Size": 291,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 5277700,
+          "Name": "lololazaro",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "A2_Test_Nivel",
+        "FolderId": 15,
+        "FileId": 4753907811,
+        "FileName": "01_A2_Test de nivel",
+        "FileType": "pdf",
+        "Size": 265,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 5277700,
+          "Name": "lololazaro",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "module-test-2",
+        "FolderId": 6,
+        "FileId": 5352988733,
+        "FileName": "module-test-2b",
+        "FileType": "pdf",
+        "Size": 529,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 8108235,
+          "Name": "mastermac",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "Unit_Test_2",
+        "FolderId": 21,
+        "FileId": 5003198111,
+        "FileName": "Unit_Test_2_A",
+        "FileType": "pdf",
+        "Size": 106,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 0,
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "C2_Test_Nivel",
+        "FolderId": 19,
+        "FileId": 4753908343,
+        "FileName": "01_C2_Test de nivel",
+        "FileType": "pdf",
+        "Size": 296,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 5277700,
+          "Name": "lololazaro",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "A1_Test_Nivel",
+        "FolderId": 14,
+        "FileId": 4753907636,
+        "FileName": "01_A1_Test de nivel",
+        "FileType": "pdf",
+        "Size": 278,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 5277700,
+          "Name": "lololazaro",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "B1_Test_Nivel",
+        "FolderId": 16,
+        "FileId": 4753907973,
+        "FileName": "01_B1_Test de nivel",
+        "FileType": "pdf",
+        "Size": 285,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 5277700,
+          "Name": "lololazaro",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "module-test-2",
+        "FolderId": 6,
+        "FileId": 5352988734,
+        "FileName": "module-test-2a",
+        "FileType": "pdf",
+        "Size": 531,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 8108235,
+          "Name": "mastermac",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "test przykładowy moduł 5",
+        "FolderId": 219,
+        "FileId": 3027124804,
+        "FileName": "Test_ECDL_V5_M5",
+        "FileType": "pdf",
+        "Size": 105,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "Test i norsk",
+        "FolderId": 64,
+        "FileId": 5572747528,
+        "FileName": "eksempeltest 1998 Test i norsk hoeyere nivaa Beskrivelse av ferdigheter i norsk bokmål",
+        "FileType": "pdf",
+        "Size": 77,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": true,
+        "SourceAccount": {
+          "Id": 11337740,
+          "Name": "just.icekingdom",
+          "AvatarUrl": "<redacted>",
+          "IsFriend": false
+        },
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      },
+      {
+        "FolderName": "test",
+        "FolderId": 26,
+        "FileId": 3540400263,
+        "FileName": "test_kwalifikacyjny",
+        "FileType": "pdf",
+        "Size": 324,
+        "MediaType": "Document",
+        "IsHidden": false,
+        "IsFileFreeForUser": true,
+        "IsCopyable": true,
+        "IsCopied": false,
+        "Owner": {
+          "Id": "<redacted>",
+          "Name": "<redacted>",
+          "IsFriend": false
+        }
+      }
+    ],
+    "IsNextPageAvailable": true,
+    "Code": 0
+  }
+}

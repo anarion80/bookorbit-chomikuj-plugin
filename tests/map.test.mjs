@@ -35,7 +35,7 @@ function omit(source, key) {
 
 const FULL_EXPECTED = {
   guid: '200000001',
-  title: 'Testowa Książka',
+  title: 'Synthetic Author - Testowa Książka.epub',
   bookTitle: 'Testowa Książka',
   author: 'Synthetic Author',
   format: 'epub',
@@ -239,7 +239,7 @@ export default async function run(h) {
 
   // --- title/author fallbacks ------------------------------------------------
   const fallback = toCandidate(record({ FileName: '[PL]' }))
-  h.expectEqual(fallback?.title, '[PL]', 'empty parsed title falls back to the raw FileName')
+  h.expectEqual(fallback?.title, '[PL].epub', 'title is the visible filename with the format')
   h.expectEqual(
     fallback?.bookTitle,
     '[PL]',
@@ -250,7 +250,10 @@ export default async function run(h) {
     ...record({ FileName: 'NoSeparator' }),
     Owner: { Id: '90000001', Name: 'synthetic-uploader' }
   })
-  h.ok('parser title survives without an author', uploaderOnly?.title === 'NoSeparator')
+  h.ok(
+    'visible filename survives without an author',
+    uploaderOnly?.title === 'NoSeparator.epub'
+  )
   h.ok(
     'Owner/uploader is never used as the author',
     uploaderOnly?.author === undefined && uploaderOnly?.author !== 'synthetic-uploader'

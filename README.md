@@ -52,8 +52,8 @@ The plugin never logs or persists the password or the session key. A successful 
 
 How `formats` behaves:
 
-- Exactly one format narrows the Chomikuj search on the server with an `Extension` hint.
-- Several formats are filtered locally after the results come back.
+- Each selected format is searched on the server with its own `Extension` hint, so one format's recent uploads cannot crowd out the others.
+- Results are still filtered locally after they come back.
 - Archive formats are never accepted, even if typed into the setting.
 
 How `allowTransferSpend` behaves:
@@ -67,9 +67,10 @@ There is also a base URL setting in the manifest, defaulting to `https://mobile.
 ## How search works
 
 - The plugin searches Chomikuj's **Documents** media type only (`MediaType=Documents`). It does not look in other media categories.
-- Results are ordered newest first using `FileId` as a recency proxy. Chomikuj does not expose a reliable publication date, so the plugin never invents one and never sets a publication date on a release.
+- The release title shown in BookOrbit is the actual Chomikuj filename, with the format extension appended; the parsed work title is used for scoring as `bookTitle`.
+- Results are ordered newest first using `FileId` as a recency proxy, and the requested limit is shared across the selected formats so each one stays represented. Chomikuj does not expose a reliable publication date, so the plugin never invents one and never sets a publication date on a release.
 - The order decides which rows survive the requested result limit. BookOrbit may re-rank merged results by score afterwards, so the final display order is not guaranteed to match `FileId` order.
-- Results are deduplicated by `FileId`, and each download is resolved with a single `files/download` call.
+- Results are deduplicated by `FileId` and by identical visible file (title, format, and size), and each download is resolved with a single `files/download` call.
 - Only files with an importable format are returned. Archive formats are dropped.
 
 ## Free vs paid
@@ -94,7 +95,7 @@ The plugin runs an advisory quota check before requesting a download URL, but Ch
 - **429 (rate limited):** Chomikuj is throttling requests. The plugin retries account and search calls once on 429 or 5xx, honoring `Retry-After` up to two seconds. Login and download calls are never retried. Wait and try again.
 - **Cloudflare challenge:** a page or response looks like a Cloudflare challenge. The plugin treats this as unreachable and does not retry it. Change network or wait, then try again. The plugin has no challenge solver.
 - **605 (not enough transfer):** your account lacks the transfer for this file. This is permanent for the current balance. See [Free vs paid](#free-vs-paid).
-- **Empty results:** check that the title, author, or ISBN is correct, that your chosen `formats` match the file, and that the book is a Chomikuj Documents item. A single format also narrows the server search, so try a broader format list.
+- **Empty results:** check that the title, author, or ISBN is correct, that your chosen `formats` match the file, and that the book is a Chomikuj Documents item. Each selected format is searched separately, so also check that the format you want is enabled in the `formats` setting.
 - **Base URL problems:** the default is `https://mobile.chomikuj.pl`, and the plugin appends `/api/v3` when it is missing. Reset the base URL if you changed it.
 - **Live gate still pending:** the offline suite does not prove the live Chomikuj API works end to end. That check is owner-run with a real account.
 
